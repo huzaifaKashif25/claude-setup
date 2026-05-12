@@ -25,16 +25,17 @@ server/
 
 ## Dev Commands
 ```bash
-# Frontend
-cd client && npm run dev           # http://localhost:3000
+# All apps in parallel (from repo root)
+npm run dev                        # client :3000 + server :3001
 
-# Backend
-cd server && npm run start:dev     # http://localhost:3001
+# Individual workspaces
+cd client && npm run dev           # http://localhost:3000
+cd server && npm run dev           # http://localhost:3001
 
 # Tests
-cd client && npm test              # Frontend unit tests
-cd server && npm test              # Backend unit tests (Jest)
-cd server && npm run test:e2e      # E2E tests
+npm test                           # All workspaces
+npm run test:e2e                   # E2E only
+cd server && npm run test:e2e      # NestJS E2E only
 ```
 
 ## Key Architecture Rules

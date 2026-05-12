@@ -17,9 +17,6 @@
       "Bash(mkdir *)",
       "Bash(cat *)"
     ],
-    "deny": [
-      "Bash(git push --force*)",
-      "Bash(rm -rf *)"
-    ]
+    "deny": ["Bash(git push --force*)", "Bash(rm -rf *)"]
   }
 }

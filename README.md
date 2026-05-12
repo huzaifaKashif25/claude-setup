@@ -1,4 +1,4 @@
-# my-app — Next.js + NestJS Monorepo
+# Claude Setup — Next.js + NestJS Monorepo
 
 A full-stack TypeScript monorepo with a **Next.js 15** frontend and a **NestJS** backend, pre-configured with Claude Code agents, coding rules, and MCP integrations for an AI-assisted development workflow.
 
@@ -6,13 +6,13 @@ A full-stack TypeScript monorepo with a **Next.js 15** frontend and a **NestJS**
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 15 (App Router), TypeScript, Tailwind CSS |
-| Backend | NestJS, TypeScript, REST API |
-| Auth | JWT via httpOnly cookies + `JwtAuthGuard` |
-| Testing | Jest (unit), Playwright (E2E) |
-| AI Tooling | Claude Code agents, Context7 MCP, Playwright MCP |
+| Layer      | Technology                                        |
+| ---------- | ------------------------------------------------- |
+| Frontend   | Next.js 16 (App Router), TypeScript, Tailwind CSS |
+| Backend    | NestJS, TypeScript, REST API                      |
+| Auth       | JWT via httpOnly cookies + `JwtAuthGuard`         |
+| Testing    | Jest (unit), Playwright (E2E)                     |
+| AI Tooling | Claude Code agents, Context7 MCP, Playwright MCP  |
 
 ---
 
@@ -20,7 +20,7 @@ A full-stack TypeScript monorepo with a **Next.js 15** frontend and a **NestJS**
 
 ```
 my-app/
-├── client/                   # Next.js 15 frontend
+├── client/                   # Next.js 16 frontend
 │   ├── app/                  # App Router — pages, layouts, loading, error
 │   ├── components/
 │   │   ├── ui/               # Generic: Button, Input, Modal, Card
@@ -48,36 +48,46 @@ my-app/
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- npm
 
-### 1. Scaffold the projects
+- Node.js 18+
+- npm 10+
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Scaffold the workspace packages
 
 ```bash
 # Frontend — Next.js 15
 cd client
-npx create-next-app@latest . --typescript --tailwind --app --src-dir --import-alias "@/*"
+npx create-next-app@latest . --typescript --tailwind --app --import-alias "@/*"
 
 # Backend — NestJS
 cd ../server
-npx @nestjs/cli new . --package-manager npm
+npx @nestjs/cli new . --package-manager npm --skip-install
 ```
 
-### 2. Configure environment
+Then re-run `npm install` from the root to hoist all dependencies.
+
+### 3. Configure environment
 
 ```bash
 # client/.env.local
 NEXT_PUBLIC_API_URL=http://localhost:3001
 ```
 
-### 3. Run in development
+### 4. Run in development
 
 ```bash
-# Frontend — http://localhost:3000
-cd client && npm run dev
+# Both apps in parallel (Turborepo)
+npm run dev
 
-# Backend — http://localhost:3001
-cd server && npm run start:dev
+# Or individually
+cd client && npm run dev   # http://localhost:3000
+cd server && npm run dev   # http://localhost:3001
 ```
 
 ---
@@ -85,14 +95,15 @@ cd server && npm run start:dev
 ## Running Tests
 
 ```bash
-# Frontend unit tests
+# All workspaces
+npm test
+
+# E2E only
+npm run test:e2e
+
+# Single workspace
 cd client && npm test
-
-# Backend unit tests
 cd server && npm test
-
-# Backend E2E tests
-cd server && npm run test:e2e
 ```
 
 ---
@@ -114,27 +125,27 @@ This project is pre-configured for [Claude Code](https://claude.ai/code) with sp
 
 ### Slash Commands
 
-| Command | Purpose |
-|---------|---------|
-| `/plan <description>` | Generate an implementation plan before writing any code |
+| Command                  | Purpose                                                             |
+| ------------------------ | ------------------------------------------------------------------- |
+| `/plan <description>`    | Generate an implementation plan before writing any code             |
 | `/feature <description>` | Build a full end-to-end feature: plan → backend → frontend → review |
-| `/tdd <what to build>` | Write failing tests first, then implement |
-| `/review` | Code quality + security review of the current git diff |
+| `/tdd <what to build>`   | Write failing tests first, then implement                           |
+| `/review`                | Code quality + security review of the current git diff              |
 
 ### Agents
 
-| Agent | When to use |
-|-------|-------------|
-| `planner` | Before building any non-trivial feature |
-| `code-reviewer` | Before committing — checks TypeScript patterns and logic |
-| `security-reviewer` | When auth or user data is involved |
+| Agent               | When to use                                              |
+| ------------------- | -------------------------------------------------------- |
+| `planner`           | Before building any non-trivial feature                  |
+| `code-reviewer`     | Before committing — checks TypeScript patterns and logic |
+| `security-reviewer` | When auth or user data is involved                       |
 
 ### MCP Servers
 
-| MCP | Purpose |
-|-----|---------|
-| **Context7** | Pulls live docs for Next.js, NestJS, Tailwind, TypeScript |
-| **Playwright** | Browser automation for E2E testing and UI verification |
+| MCP            | Purpose                                                   |
+| -------------- | --------------------------------------------------------- |
+| **Context7**   | Pulls live docs for Next.js, NestJS, Tailwind, TypeScript |
+| **Playwright** | Browser automation for E2E testing and UI verification    |
 
 > See [`usage-guide.md`](./usage-guide.md) for detailed prompting patterns and examples.
 
